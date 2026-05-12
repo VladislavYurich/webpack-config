@@ -7,19 +7,22 @@ import path from 'path';
 
 interface EnvVariables {
     mode: BuildMode,
-    port: number
+    port: number,
+    analyzer?: boolean
 }
 
-export default ({ mode, port }: EnvVariables) => {
+export default ({ mode, port, analyzer }: EnvVariables) => {
     const paths: BuildPaths = {
         entry: path.resolve(__dirname, 'src', 'index.tsx'),
         output: path.resolve(__dirname, 'build'),
-        html: path.resolve(__dirname, 'publick', 'index.html')
+        html: path.resolve(__dirname, 'publick', 'index.html'),
+        src: path.resolve(__dirname, 'src')
     }
     const config: webpack.Configuration = buildWebpack({
         port: port ?? 3000,
         mode: mode ?? 'development',
-        path: paths
+        path: paths,
+        analyzer: analyzer
     })
 
     return config
