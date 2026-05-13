@@ -2,7 +2,8 @@ export interface BuildPaths {
     entry: string,
     html: string,
     output: string
-    src: string
+    src: string,
+    publick: string
 }
 
 export type BuildMode = "production" | 'development'

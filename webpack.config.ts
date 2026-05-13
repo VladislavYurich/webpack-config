@@ -17,6 +17,7 @@ export default ({ mode, port, analyzer, platform }: EnvVariables) => {
         entry: path.resolve(__dirname, 'src', 'index.tsx'),
         output: path.resolve(__dirname, 'build'),
         html: path.resolve(__dirname, 'publick', 'index.html'),
+        publick: path.resolve(__dirname, 'publick'),
         src: path.resolve(__dirname, 'src')
     }
     const config: webpack.Configuration = buildWebpack({
