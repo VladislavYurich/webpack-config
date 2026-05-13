@@ -3,6 +3,9 @@ import MiniCssExtractPlugin from "mini-css-extract-plugin"
 import { ModuleOptions } from "webpack"
 import { BuildOptions } from "./types/types"
 import ReactRefreshTypeScript from 'react-refresh-typescript';
+import { buildBabelLocader } from "./babel/buildBabelLocader";
+
+
 export function buildLoaders(options: BuildOptions): ModuleOptions['rules'] {
     const isDev = options.mode === 'development'
 
@@ -24,22 +27,22 @@ export function buildLoaders(options: BuildOptions): ModuleOptions['rules'] {
             "sass-loader",
         ],
     }
-    const tsLoader = {
-        test: /\.tsx?$/,
-        use: [
-            {
-                loader: 'ts-loader',
-                options: {
-                    transpileOnly: true,
-                    getCustomTransformers: () => ({
-                        before: [isDev && ReactRefreshTypeScript()].filter(Boolean),
-                    })
-                }
+    // const tsLoader = {
+    //     test: /\.tsx?$/,
+    //     use: [
+    //         {
+    //             loader: 'ts-loader',
+    //             options: {
+    //                 transpileOnly: true,
+    //                 getCustomTransformers: () => ({
+    //                     before: [isDev && ReactRefreshTypeScript()].filter(Boolean),
+    //                 })
+    //             }
 
-            }
-        ],
-        exclude: /node_modules/,
-    }
+    //         }
+    //     ],
+    //     exclude: /node_modules/,
+    // }
 
     const assetLoader = {
         test: /\.(png|jpg|jpeg|gif)$/i,
@@ -52,7 +55,9 @@ export function buildLoaders(options: BuildOptions): ModuleOptions['rules'] {
         use: [{ loader: '@svgr/webpack', options: { icon: true } }],
     }
 
-    return [cssLoader, tsLoader, assetLoader, svgLoader].filter(Boolean)
+    const babelLoader = buildBabelLocader(options)
+
+    return [cssLoader, assetLoader, svgLoader, babelLoader].filter(Boolean)
 
 
 }

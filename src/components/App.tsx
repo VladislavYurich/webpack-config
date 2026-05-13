@@ -26,7 +26,7 @@ export const App = () => {
     // }
 
     return (
-        <div>
+        <div data-testid={'AppTestting'}>
             <h1>Platform={__PLATFORM__}</h1>
             <div>
                 <img width={100} src={ShieldPNG} alt="" />
