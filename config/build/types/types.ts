@@ -6,10 +6,12 @@ export interface BuildPaths {
 }
 
 export type BuildMode = "production" | 'development'
+export type BuildPlatform = "mobile" | 'desktop'
 
 export interface BuildOptions {
     port: number,
     path: BuildPaths,
     mode: BuildMode,
-    analyzer?: boolean
+    analyzer?: boolean,
+    platform?: BuildPlatform
 }

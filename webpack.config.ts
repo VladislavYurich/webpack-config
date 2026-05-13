@@ -1,17 +1,18 @@
 
 import webpack from 'webpack';
 import { buildWebpack } from './config/build/buildWebpack'
-import { BuildPaths, BuildMode } from './config/build/types/types';
+import { BuildPaths, BuildMode, BuildPlatform } from './config/build/types/types';
 import path from 'path';
 
 
 interface EnvVariables {
     mode: BuildMode,
     port: number,
-    analyzer?: boolean
+    analyzer?: boolean,
+    platform?: BuildPlatform
 }
 
-export default ({ mode, port, analyzer }: EnvVariables) => {
+export default ({ mode, port, analyzer, platform }: EnvVariables) => {
     const paths: BuildPaths = {
         entry: path.resolve(__dirname, 'src', 'index.tsx'),
         output: path.resolve(__dirname, 'build'),
@@ -22,7 +23,8 @@ export default ({ mode, port, analyzer }: EnvVariables) => {
         port: port ?? 3000,
         mode: mode ?? 'development',
         path: paths,
-        analyzer: analyzer
+        analyzer: analyzer,
+        platform: platform ?? 'desktop'
     })
 
     return config

@@ -1,16 +1,20 @@
-import { Configuration } from "webpack"
+import { Configuration, DefinePlugin } from "webpack"
 import webpack from "webpack"
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import MiniCssExtractPlugin from "mini-css-extract-plugin"
 import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer"
 import { BuildOptions } from "./types/types"
+import { platform } from "os"
 
-export function buildPlugins({ mode, path, analyzer }: BuildOptions): Configuration['plugins'] {
+export function buildPlugins({ mode, path, analyzer, platform }: BuildOptions): Configuration['plugins'] {
     const isDev = mode === 'development'
     const isProd = mode === 'production'
 
     const plugins: Configuration['plugins'] = [
         new HtmlWebpackPlugin({ template: path.html }),
+        new DefinePlugin({
+            __PLATFORM__: JSON.stringify(platform)
+        })
     ]
 
     if (isDev) {
