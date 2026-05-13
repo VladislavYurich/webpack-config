@@ -15,15 +15,15 @@ export const App = () => {
     const [count, setCount] = useState<number>(0)
 
     const increament = () => setCount(count => count + 1)
-    TODO('32111')
+    // TODO('32111')
 
-    if (__PLATFORM__ === 'desktop') {
-        return <div>ISdesktop</div>
-    }
+    // if (__PLATFORM__ === 'desktop') {
+    //     return <div>ISdesktop</div>
+    // }
 
-    if (__PLATFORM__ === 'mobile') {
-        return <div>ISmobile</div>
-    }
+    // if (__PLATFORM__ === 'mobile') {
+    //     return <div>ISmobile</div>
+    // }
 
     return (
         <div>
@@ -34,7 +34,7 @@ export const App = () => {
             </div>
 
             <div>
-                <Ico width={50} he fill={'red'} />
+                <Ico width={100} height={100} fill={'red'} />
             </div>
 
             <Link to='/about'>About</Link>

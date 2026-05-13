@@ -6,6 +6,7 @@ import ForkTsCheckerWebpackPlugin from 'fork-ts-checker-webpack-plugin';
 import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer"
 import { BuildOptions } from "./types/types"
 import { platform } from "os"
+import ReactRefreshWebpackPlugin from '@pmmmwh/react-refresh-webpack-plugin';
 
 export function buildPlugins({ mode, path, analyzer, platform }: BuildOptions): Configuration['plugins'] {
     const isDev = mode === 'development'
@@ -15,13 +16,14 @@ export function buildPlugins({ mode, path, analyzer, platform }: BuildOptions): 
         new HtmlWebpackPlugin({ template: path.html }),
         new DefinePlugin({
             __PLATFORM__: JSON.stringify(platform)
-        })
+        }),
     ]
 
     if (isDev) {
         plugins.push(new webpack.ProgressPlugin()),
-            // Проверка типов в параллельном процессе
-            new ForkTsCheckerWebpackPlugin()
+        // Проверка типов в параллельном процессе
+        plugins.push(new ForkTsCheckerWebpackPlugin())
+        plugins.push(new ReactRefreshWebpackPlugin())
     }
 
     if (isProd) {
