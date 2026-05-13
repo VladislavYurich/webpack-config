@@ -30,7 +30,18 @@ export function buildLoaders(options: BuildOptions): ModuleOptions['rules'] {
         exclude: /node_modules/,
     }
 
-    return [cssLoader, tsLoader].filter(Boolean)
+    const assetLoader = {
+        test: /\.(png|jpg|jpeg|gif)$/i,
+        type: 'asset/resource',
+    }
+
+    const svgLoader = {
+        test: /\.svg$/i,
+        issuer: /\.[jt]sx?$/,
+        use: [{ loader: '@svgr/webpack', options: { icon: true } }],
+    }
+
+    return [cssLoader, tsLoader, assetLoader, svgLoader].filter(Boolean)
 
 
 }

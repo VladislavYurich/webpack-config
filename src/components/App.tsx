@@ -2,6 +2,9 @@ import React, { useState } from "react"
 import classes from './App.module.scss'
 import { Link, Outlet } from "react-router-dom"
 import About from "@/pages/about/About"
+import ShieldPNG from "@/assets/shield.png"
+import Test from "@/assets/test.jpg"
+import Ico from "@/assets/ico.svg"
 
 export const App = () => {
     const [count, setCount] = useState<number>(0)
@@ -10,6 +13,16 @@ export const App = () => {
 
     return (
         <div>
+
+            <div>
+                <img width={100} src={ShieldPNG} alt="" />
+                <img width={100} src={Test} alt="" />
+            </div>
+
+            <div>
+                <Ico width={50} he fill={'red'} />
+            </div>
+
             <Link to='/about'>About</Link>
             <Link to='/shop'>Shop</Link>
             <div className={classes.value}>{count}</div>
