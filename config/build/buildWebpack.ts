@@ -6,7 +6,7 @@ import { buildResolver } from './buildResolver';
 import { BuildOptions } from './types/types';
 
 export function buildWebpack(options: BuildOptions): webpack.Configuration {
-    const { mode, port, path} = options
+    const { mode, port, path } = options
     const isDev = mode === 'development'
 
     return {
@@ -22,7 +22,7 @@ export function buildWebpack(options: BuildOptions): webpack.Configuration {
             rules: buildLoaders(options)
         },
         resolve: buildResolver(options),
-        devtool: isDev && 'inline-source-map',
+        devtool: isDev ? 'inline-source-map' : 'source-map',
         devServer: isDev ? buildDevServer(options) : undefined
 
     }

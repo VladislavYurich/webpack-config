@@ -4,6 +4,17 @@ import { removeDataTestingIdPlugin } from "./removeDataTestingIdPlugin"
 export function buildBabelLocader(options: BuildOptions) {
     const isDev = options.mode === 'development'
 
+    const plugins = []
+
+    if (!isDev) {
+        plugins.push([
+            removeDataTestingIdPlugin,
+            {
+                props: ['data-testid']
+            }
+        ])
+    }
+
     return {
         test: /\.tsx?$/,
         exclude: /node_modules/,
@@ -13,14 +24,7 @@ export function buildBabelLocader(options: BuildOptions) {
                 presets: ['@babel/preset-env', "@babel/preset-typescript", ["@babel/preset-react", {
                     "runtime": isDev ? "automatic" : 'classic'
                 }]],
-                plugins: [
-                    [
-                        removeDataTestingIdPlugin,
-                        {
-                            props: ['data-testid']
-                        }
-                    ]
-                ]
+                plugins: plugins.length ? plugins : undefined
             }
         }
     }

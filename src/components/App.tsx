@@ -7,14 +7,22 @@ import Test from "@/assets/test.jpg"
 import Ico from "@/assets/ico.svg"
 
 //TREE SHAKING
-function TODO(value: number) {
-    console.log('3213123')
+function TODO() {
+    TODO2()
 }
+
+function TODO2() {
+    throw new Error()
+}
+
 
 export const App = () => {
     const [count, setCount] = useState<number>(0)
 
-    const increament = () => setCount(count => count + 1)
+    const increament = () => {
+        // setCount(count => count + 1)
+        TODO()
+    }
     // TODO('32111')
 
     // if (__PLATFORM__ === 'desktop') {
