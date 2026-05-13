@@ -2,6 +2,7 @@ import { Configuration, DefinePlugin } from "webpack"
 import webpack from "webpack"
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import MiniCssExtractPlugin from "mini-css-extract-plugin"
+import ForkTsCheckerWebpackPlugin from 'fork-ts-checker-webpack-plugin';
 import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer"
 import { BuildOptions } from "./types/types"
 import { platform } from "os"
@@ -18,7 +19,9 @@ export function buildPlugins({ mode, path, analyzer, platform }: BuildOptions): 
     ]
 
     if (isDev) {
-        plugins.push(new webpack.ProgressPlugin())
+        plugins.push(new webpack.ProgressPlugin()),
+            // Проверка типов в параллельном процессе
+            new ForkTsCheckerWebpackPlugin()
     }
 
     if (isProd) {

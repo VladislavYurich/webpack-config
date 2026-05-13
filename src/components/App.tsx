@@ -6,10 +6,16 @@ import ShieldPNG from "@/assets/shield.png"
 import Test from "@/assets/test.jpg"
 import Ico from "@/assets/ico.svg"
 
+//TREE SHAKING
+function TODO(value: number) {
+    console.log('3213123')
+}
+
 export const App = () => {
     const [count, setCount] = useState<number>(0)
 
     const increament = () => setCount(count => count + 1)
+    TODO('32111')
 
     if (__PLATFORM__ === 'desktop') {
         return <div>ISdesktop</div>
